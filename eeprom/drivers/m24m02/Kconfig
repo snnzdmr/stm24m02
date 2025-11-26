@@ -1,0 +1,25 @@
+# Create a new option in menuconfig
+config ST_M24M02
+    bool "st m24m03"
+    default n       # Set the driver to be disabled by default
+    depends on GPIO # Make it dependent on GPIO driver
+    depends on I2C  # Make it dependent on I2C driver
+    depends on EEPROM  # Make it dependent on I2C driver
+    help
+        Enable the custom button driver.
+
+
+if ST_M24M02
+config ST_M24M02_LOG_LEVEL
+    int "ST_M24M02 driver log level"
+    default 4
+    help
+        Set the logging level for the MC60 driver (0=None, 1=Err, 2=Wrn, 3=Inf, 4=Dbg).
+        
+config ST_M24M02_INIT_PRIORITY
+    int "ST_M24M02 EEPROM init priority"
+    default 80
+    help
+        default değeri not enough must be bigegr then 50 
+
+endif

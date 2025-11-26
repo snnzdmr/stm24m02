@@ -1,0 +1,28 @@
+description: ST M24M02 2Mbit I2C EEPROM
+
+compatible: "st,m24m02"
+
+include: [i2c-device.yaml]
+
+properties:
+  size:
+    type: int
+    required: true
+    description: EEPROM size in bytes (262144)
+
+  pagesize:
+    type: int
+    required: true
+    description: Size of a page for write operations (256)
+
+  wp-gpios:
+    type: phandle-array
+    description: Write Protect GPIO (Active High for M24M02 WC pin)
+  
+  ce-gpios:
+    type: phandle-array
+    description: Chip Enable (E2) GPIO.
+    
+  vin-supply:
+    type: phandle
+    description: Power supply regulator for the device

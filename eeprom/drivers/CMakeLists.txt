@@ -1,0 +1,1 @@
+add_subdirectory_ifdef(CONFIG_ST_M24M02 m24m02)
